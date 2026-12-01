@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+</head>
+<body>
+
+<style>
+  body {
+    background-color: #efe7d8;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  #border {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 600px;
+    height: 600px;
+    margin-left: -300px;
+    margin-top: -300px;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 50%;
+  }
+
+  #hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 2px;
+    height: 290px;
+    background-color: rgb(250, 45, 45);
+  }
+
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0px;
+    height: 0px;
+  }
+
+  .number {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    margin-left: -20px;
+    margin-top: -15px;
+    text-align: center;
+  }
+
+  #hourRing .number   { color: white;     font-size: 31px; }
+  #minuteRing .number { color: rgb(139, 185, 200); font-size: 17px; }
+  #secondRing .number { color: rgb(131, 131, 127);      font-size: 15px; }
+</style>
+</head>
+<body>
+
+  <div id="border"></div>
+
+         <div class="ring" id="hourRing"></div>
+         <div class="ring" id="minuteRing"></div>
+         <div class="ring" id="secondRing"></div>
+
+  <div id="hand"></div>
+
+<script>
+  const hourRing = document.getElementById("hourRing");
+  const minuteRing = document.getElementById("minuteRing");
+  const secondRing = document.getElementById("secondRing");
+
+
+  for (let i = 1; i <= 12; i++) {
+    hourRing.innerHTML += "<div class='number' style='transform: rotate(" + (i * 30) + "deg) translateY(-90px)'>" + i + "</div>";
+  }
+
+  for (let i = 0; i < 60; i++) {
+    minuteRing.innerHTML += "<div class='number' style='transform: rotate(" + (i * 6) + "deg) translateY(-190px)'>" + i + "</div>";
+  }
+
+  for (let i = 0; i < 60; i++) {
+    secondRing.innerHTML += "<div class='number' style='transform: rotate(" + (i * 6) + "deg) translateY(-270px)'>" + i + "</div>";
+  }
+
+  
+  function updateClock() {
+         const now = new Date();
+         const hours = now.getHours();
+         const minutes = now.getMinutes();
+         const seconds = now.getSeconds();
+
+         const secondAngle = seconds * 6;
+         const minuteAngle = minutes * 6;
+         const hourAngle = hours * 30 + minutes / 2;
+
+         secondRing.style.transform = "rotate(" + (-secondAngle) + "deg)";
+         minuteRing.style.transform = "rotate(" + (-minuteAngle) + "deg)";
+         hourRing.style.transform = "rotate(" + (-hourAngle) + "deg)";
+  }
+
+  updateClock();
+        setInterval(updateClock, 1000);
+</script>
+
+    
+</body>
+</html>
